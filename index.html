@@ -77,9 +77,17 @@ select,input[type=text]{min-width:0;width:100%;padding:8px;border:1px solid #9fa
 @media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:540px){.wrap{width:calc(100% - 28px)}.bar{min-height:58px}.hero .wrap{min-height:310px;padding-block:37px}.hero-copy>p:last-child{max-width:270px}.calendar-top{align-items:start;flex-direction:column;gap:12px}.progress-box{width:100%}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.day{min-height:102px;padding:11px 9px}.day-number{font-size:42px}.day-icon{font-size:20px}.pair{grid-template-columns:1fr;gap:2px}.dialog-body{padding:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snowflake{position:absolute;top:-20px;left:var(--left);width:var(--size);height:var(--size);color:#fffdf4;background:currentColor;border-radius:50%;box-shadow:0 0 3px #38595260;opacity:var(--opacity);animation:snow-fall var(--speed) var(--delay) linear infinite}
+.snowflake.crystal{display:grid;place-items:center;background:transparent;box-shadow:none;font-size:var(--size);line-height:1;text-shadow:0 1px 3px #34554d80}
+@keyframes snow-fall{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(var(--sway),42vh) rotate(35deg)}75%{transform:translate(0,78vh) rotate(-25deg)}100%{transform:translate(var(--sway),calc(100vh + 40px)) rotate(45deg)}}
+@media(max-width:540px){.snowflake:nth-child(2n){display:none}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}.snowflake{animation:none}}
 </style>
 </head>
 <body>
+<div class="snowfall" aria-hidden="true"></div>
 <header><div class="wrap bar"><div class="logo"><span aria-hidden="true">❄</span> Winter Word Club</div><div class="level">English · B2</div></div></header>
 <section class="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="wrap"><div class="hero-copy"><p class="kicker">1–30 декабря 2026</p><h1 lang="en">Winter<br><em>Word Club</em></h1><p>Зимний адвент по английскому. Каждый день новая дверца с заданием в двух частях.</p></div></div></section>
 <main class="wrap">
@@ -415,6 +423,21 @@ function paintScene() {
   ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
 }
 new ResizeObserver(paintScene).observe(canvas);
+
+const snowfall = document.querySelector('.snowfall');
+for (let index = 0; index < 42; index++) {
+  const crystal = index % 7 === 0;
+  const flake = element('span', crystal ? '❄' : '', crystal ? 'snowflake crystal' : 'snowflake');
+  const speed = 13 + (index * 11 % 17);
+  flake.style.setProperty('--left', (index * 37.73 % 100) + '%');
+  flake.style.setProperty('--size', (crystal ? 10 + index % 6 : 2 + index % 4) + 'px');
+  flake.style.setProperty('--sway', ((index % 2 ? 1 : -1) * (12 + index * 13 % 34)) + 'px');
+  flake.style.setProperty('--speed', speed + 's');
+  flake.style.setProperty('--delay', (-speed * ((index * .618034) % 1)) + 's');
+  flake.style.setProperty('--opacity', (.36 + (index * 3 % 8) * .075).toFixed(2));
+  snowfall.append(flake);
+}
+
 </script>
 </body>
 </html>
