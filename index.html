@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30 зимних заданий по английскому для уровня B2.">
+<meta name="theme-color" content="#122e2b">
+<title>Winter Word Club — английский адвент B2</title>
+<style>
+:root{color-scheme:light;--green:#12332e;--ink:#1d3731;--paper:#f8f3e8;--gold:#ffcf80;--muted:#52645a;--red:#883a32;--line:#ddd6c6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+button,select,input{font:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #aa5a25;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+header{background:#102c28;color:#fff4dc;border-bottom:1px solid #ffffff20}
+.bar{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.025em}
+.logo span{font-size:23px;color:var(--gold)}
+.level{padding:4px 11px;border:1px solid #ffcf8075;border-radius:20px;font-size:14px;color:#ffe1a8}
+.hero{background:#133831;color:#fff3dc;isolation:isolate;position:relative;overflow:hidden}
+.hero .wrap{position:relative;min-height:352px;display:flex;align-items:center;padding-block:44px 53px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-copy{max-width:530px;text-shadow:0 2px 12px #112c28}
+.kicker{text-transform:uppercase;letter-spacing:.19em;font-size:13px;font-weight:800;color:#ffdb97;margin:0 0 12px}
+h1,h2,.day-number{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(54px,8.3vw,100px);line-height:.92;letter-spacing:-.07em;margin:0 0 21px}
+h1 em{font-weight:normal;color:var(--gold)}
+.hero-copy>p:last-child{font-size:17px;max-width:355px;margin:0;color:#ffefd6}
+main{padding-block:29px 38px}
+.calendar-top{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:20px}
+h2{font-size:clamp(32px,5vw,47px);letter-spacing:-.045em;line-height:1.04;margin:0 0 7px}
+.calendar-top p,.footer p{margin:0;color:var(--muted)}
+.progress-box{min-width:175px}
+.progress-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:7px}
+progress{display:block;width:100%;height:7px;border:0;border-radius:8px;overflow:hidden;appearance:none;background:#e6ddcb}
+progress::-webkit-progress-bar{background:#e6ddcb}
+progress::-webkit-progress-value{background:#39614e}
+progress::-moz-progress-bar{background:#39614e}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.day{min-height:127px;min-width:0;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:start;padding:13px 15px 12px;text-align:left;border:1px solid #dcd4c2;border-radius:12px;color:var(--green);background:#eee9db;transition:transform .18s,box-shadow .18s}
+.day::before{content:"";position:absolute;inset:5px;border:1px solid currentColor;opacity:.13;border-radius:8px;pointer-events:none}
+.day:hover{transform:translateY(-3px);box-shadow:0 5px 12px #23433620}
+.day.future{color:#40584c}
+.day.future:nth-child(3n){background:#e4e9dc}
+.day.future:nth-child(4n){background:#f3e7d8}
+.day.open{background:#254f42;color:#fff2d6;border-color:#254f42}
+.day.today{background:#913b33;color:#fff4dd;border-color:#913b33}
+.day-top{display:flex;width:100%;align-items:start;justify-content:space-between;gap:4px}
+.day-number{line-height:.88;letter-spacing:-.09em;font-size:52px}
+.day-icon{font-size:25px;line-height:1;opacity:.8}
+.day-label{font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.footer{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:17px;padding:0;width:min(560px,calc(100% - 26px));max-height:calc(100% - 26px);box-shadow:0 20px 70px #122e2b55}
+dialog::backdrop{background:#0b241ee0}
+.dialog-head{position:relative;background:var(--green);color:#fff3dc;padding:23px 57px 19px 23px}
+.dialog-head h2{font-size:36px;margin:0}
+.dialog-head p{margin:0 0 6px;color:var(--gold);font-size:14px}
+.close{position:absolute;right:13px;top:13px;width:36px;height:36px;border:1px solid #fff6;border-radius:50%;background:none;color:#fff;font-size:22px;line-height:1}
+.dialog-body{padding:21px 23px 23px}
+.dialog-body p{margin:0 0 15px}
+form{display:grid;gap:10px}
+fieldset{display:grid;gap:8px;padding:0;margin:0;border:0;min-width:0}
+legend{margin-bottom:9px;font-weight:650}
+.choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.choice:has(input:checked){background:#e5ecde;border-color:#55715c}
+input[type=radio]{accent-color:#305846;flex:none}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:center}
+select,input[type=text]{min-width:0;width:100%;padding:8px;border:1px solid #9fa99a;border-radius:7px;background:#fffdf6;color:var(--ink)}
+.primary{justify-self:start;background:var(--green);color:#fff2db;border:0;border-radius:8px;padding:9px 17px;font-weight:700;margin-top:3px}
+#feedback:empty{display:none}
+#feedback{padding:9px 12px;border-radius:8px;background:#f0e2d4;margin:0}
+#feedback.good{background:#e2ebdb}
+#feedback p{margin:0}
+#feedback p+p{margin-top:5px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.wrap{width:calc(100% - 28px)}.bar{min-height:58px}.hero .wrap{min-height:310px;padding-block:37px}.hero-copy>p:last-child{max-width:270px}.calendar-top{align-items:start;flex-direction:column;gap:12px}.progress-box{width:100%}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.day{min-height:102px;padding:11px 9px}.day-number{font-size:42px}.day-icon{font-size:20px}.pair{grid-template-columns:1fr;gap:2px}.dialog-body{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="logo"><span aria-hidden="true">❄</span> Winter Word Club</div><div class="level">English · B2</div></div></header>
+<section class="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="wrap"><div class="hero-copy"><p class="kicker">1–30 декабря 2026</p><h1 lang="en">Winter<br><em>Word Club</em></h1><p>Зимний адвент по английскому. Каждый день новая дверца с заданием в двух частях.</p></div></div></section>
+<main class="wrap">
+<div class="calendar-top"><div><h2>Адвент-календарь</h2><p id="calendar-note">Дверцы открываются по московскому времени.</p></div>
+<div class="progress-box"><div class="progress-label"><span>Выполнено</span><strong id="score">0 из 30</strong></div><progress id="progress" value="0" max="30" aria-label="Выполнено заданий"></progress></div></div>
+<div id="grid" class="grid" aria-label="Задания по дням"></div>
+<footer class="footer"><p id="mode-note">Прогресс сохраняется в этом браузере.</p></footer>
+</main>
+<dialog id="task" aria-labelledby="task-title">
+<div class="dialog-head"><p id="task-day"></p><h2 id="task-title" lang="en"></h2><button class="close" type="button" aria-label="Закрыть">×</button></div>
+<div class="dialog-body" id="task-body"></div>
+</dialog>
+<script>
+const quiz = (title, prompt, options, answer, tip) => ({title,prompt,options,answer,tip,kind:'quiz'});
+const match = (title, pairs, tip) => ({title,pairs,tip,kind:'match'});
+const fill = (title, prompt, answers, tip) => ({title,prompt,answers,tip,kind:'fill'});
+const tasks = [
+  quiz('Break the Ice','You’re at a New Year’s party where nobody knows each other. Which phrase means “make people feel more comfortable talking”?',['Break the ice','Get cold feet','Weather the storm'],0,'To break the ice is to ease tension at the start of a conversation. Try: “A quick game helped break the ice.”'),
+  match('Festive Pairings',[['make','a resolution'],['ring in','the New Year'],['put up','decorations']],'“Ring in the New Year” means to celebrate its arrival. “Welcome the New Year” is a more neutral alternative.'),
+  fill('Snowed In','Complete the phrasal verb with one word: “Thanks to the heavy snowfall, we had to put ___ the outdoor concert until Friday.”',['off'],'To put something off means to postpone it. To call it off means to cancel it.'),
+  quiz('A Last-Minute Gift','The gift looked handmade, but I couldn’t tell for sure. Which sentence expresses a strong deduction about the past?',['She must make it herself.','She must have made it herself.','She should have made it herself.'],1,'Use “must have” + past participle for a strong deduction about a past event. “Should have made” expresses advice or regret about the past.'),
+  match('Winter Idioms',[['get cold feet','lose your nerve'],['be snowed under','have too much to do'],['leave someone out in the cold','exclude someone']],'“I’m snowed under with work” describes a heavy workload, even in summer.'),
+  fill('Despite the Snow','Complete with one word: “___ the icy roads, the guests all arrived on time.”',['despite','notwithstanding'],'“Despite” is followed by a noun phrase or an -ing form. Use “although” before a clause: “Although the roads were icy…”'),
+  quiz('A Sweater Story','“The shop had already sold out of holiday sweaters by the time I arrived.” What happened first?',['I arrived at the shop.','The shop sold its last holiday sweater.','The shop ordered more sweaters.'],1,'The past perfect (“had sold out”) places an event before another point in the past (“I arrived”).'),
+  match('A Cosy Evening',[['crackling','fire'],['steaming','mug'],['biting','wind']],'“Biting” describes an unpleasantly cold wind. “Brisk” often suggests cold air that feels fresh or energising.'),
+  quiz('The Anonymous Gift','“On my desk was a tiny box wrapped in silver paper. It was warm, as though someone had just been holding it. By the time I looked up, the corridor was empty.” What does the narrator imply?',['The gift may have been left very recently.','The narrator saw who brought the gift.','The parcel had been on the desk all day.'],0,'“As though” introduces an impression. The warmth is a clue, but the narrator has no proof.'),
+  fill('A Midnight Wish','Complete with one word: “I wish we ___ booked tickets earlier. Now the New Year’s concert is sold out.”',['had'],'Use “wish” + past perfect (“had booked”) to express regret about a past decision.'),
+  match('Off to the Market',[['browse','the stalls'],['soak up','the atmosphere'],['pick out','a gift']],'“Soak up the atmosphere” means to spend time enjoying a place and its mood.'),
+  quiz('A Warm Invitation','Which version sounds most natural in a casual message to a friend?',['Your presence is hereby requested at our winter gathering.','Fancy coming over for hot chocolate on Saturday?','I am writing to enquire about your attendance on Saturday.'],1,'“Fancy” + -ing makes an informal suggestion, especially in British English.'),
+  fill('A Change of Plans','Complete with one word: “If the roads hadn’t frozen, we ___ have driven to the cabin as planned.”',['would','could','might','should'],'Use “if” + past perfect with “would have” + past participle to describe an unreal past outcome. “Could have” suggests possibility, and “might have” makes it less certain.'),
+  match('Turning Over a New Leaf',[['stick to','keep following a plan'],['cut down on','reduce how much you do or use'],['take up','start a new hobby']],'Try a resolution with two of these: “I’ll take up skating and stick to a weekly practice schedule.”'),
+  quiz('The Unexpected Invite','“I’d rather we stayed in on New Year’s Eve.” What does the speaker mean?',['They are describing what happened last year.','They would prefer to celebrate at home this time.','They have already decided to go out.'],1,'After “I’d rather” + a different subject, use a past form for a present or future preference: “I’d rather you came early.”'),
+  quiz('The Almost Empty Train','“I needn’t have rushed to catch the last train. It was delayed by an hour.” What happened?',['I rushed, but it turned out to be unnecessary.','I stayed where I was.','I missed the train because I didn’t rush.'],0,'“Needn’t have” + past participle means you did something that turned out to be unnecessary.'),
+  match('Wrapping Up',[['thoughtful','a gift chosen with care'],['over-the-top','decorations that feel excessive'],['understated','a simple, discreet style']],'“Understated” can be a compliment. It suggests that something is elegant without drawing much attention.'),
+  fill('A Fireplace Riddle','I’m hung up in the evening, yet nobody is upset. By morning, I’m stuffed, though I haven’t eaten a thing. What am I?',['stocking','a stocking','christmas stocking','a christmas stocking'],'A Christmas stocking is a decorative sock filled with small gifts. “Hung up” can also mean worried or fixated, and “stuffed” can mean too full to eat more.'),
+  quiz('A Frosty Review','Which sentence means the lights impressed the reviewer even though the performance didn’t?',['Admittedly, the lights were impressive, but so was the performance.','The lights were stunning, whereas the performance left much to be desired.','Both the lights and the performance exceeded my expectations.'],1,'“Left much to be desired” is a polite way to say that something was disappointing.'),
+  match('Between the Lines',[['“I could do with a break.”','I’d like to rest.'],['“It’s the thought that counts.”','The intention matters most.'],['“We’ll play it by ear.”','We’ll decide as things develop.']],'“Play it by ear” works well when plans depend on something uncertain, like the weather.'),
+  fill('The Lights Came On','Complete with one word: “Only after sunset ___ the lights come on.” Use the past simple.',['did'],'When “Only after…” starts a sentence, invert the subject and auxiliary: “Only after sunset did the lights come on.”'),
+  quiz('Melt or Thaw?','Which verb best describes a frozen lake starting to lose its ice as the weather warms? “After several mild days, the lake began to ___.”',['defrost','thaw','dissolve'],1,'“Thaw” means to become unfrozen and is common for natural things like lakes. We often say “defrost” about freezers or frozen food.'),
+  quiz('Cheers to the Year','Which toast sounds natural in spoken English?',['Here’s to a year full of good surprises.','I wish a toast for our good surprises.','I suggest us to toast for the year.'],0,'“Here’s to…” is a common way to propose a toast. Follow it with a noun or an -ing form: “Here’s to trying something new.”'),
+  fill('One Last Puzzle','Unscramble S P I T R I. Then finish the sentence: “Even without snow, we were still in the festive ___.”',['spirit'],'“In the festive spirit” means feeling ready to enjoy the celebrations. “Get into the festive spirit” describes starting to feel that way.'),
+  quiz('The Missing Parcel','“Whoever left the parcel must have known we’d be out skating.” What can you infer?',['The speaker knows exactly who left it.','The speaker is fairly sure the person knew about the skating plans.','The person was obliged to know about the plans.'],1,'“Must have known” expresses a strong deduction about the past. “Whoever” shows that the person’s identity is unknown.'),
+  match('After the Party',[['clear up','tidy a room after an event'],['run out of','use up your supply of something'],['do without','manage without something']],'“Run out of” describes reaching the end of a supply. “Do without” describes managing when that thing is unavailable.'),
+  fill('That Snowy Detour','Complete the sentence with a two-word phrasal verb meaning “think of”: “When the mountain road closed, we had to ___ with a different route.”',['come up'],'To “come up with” a plan is to think of one. To “come across” a plan would mean to find it by chance.'),
+  quiz('The Cabin Mix-Up','“Had we read the booking confirmation, we wouldn’t have turned up at the wrong cabin.” Which sentence keeps the meaning?',['If we had read the booking confirmation, we would have gone to the right cabin.','If we read it now, we’ll find the right cabin.','We read the confirmation but still went to the wrong cabin.'],0,'“Had we read…” is a more formal way to say “If we had read…”. The sentence describes an unreal past situation.'),
+  match('A Year in Review',[['a setback','a temporary problem that slows progress'],['a breakthrough','an important advance after difficulty'],['a turning point','a moment after which things change direction']],'A breakthrough is usually positive. A turning point can lead to either better or worse outcomes.'),
+  quiz('The Last Letter','“I’d been meaning to write all December, but somehow the days slipped by.” What does the writer mean?',['They had intended to write, but time passed and they hadn’t done it.','They wrote every day in December.','They had decided to avoid writing in December.'],0,'“I’d been meaning to…” describes an intention that had been on your mind for a while. When time “slips by”, it passes before you really notice.')
+];
+const followups = [
+  fill('', 'Complete the expression: “At first the room was silent, so I asked everyone about their favourite winter tradition to break the ___.”',['ice'],'“Break the ice” refers to the moment when people begin to relax and interact.'),
+  fill('', 'Choose the verb that completes the collocation: “This year I’m going to ___ a resolution I can actually keep.”',['make'],'You make a resolution when you decide on it, then keep it by following through.'),
+  quiz('', 'The organiser says, “We’re calling the concert off.” What should you tell a friend?',['It’s been cancelled.','It’s been postponed until Friday.','It’s about to start.'],0,'“Call off” cancels an event, while “put off” moves it to a later time.'),
+  fill('', 'Complete the past deduction: “The handwriting was unmistakable, so my cousin must ___ written the gift tag.”',['have'],'The pattern is “must have” + past participle, even when the subject is singular.'),
+  fill('', 'Use one word to finish the idiom: “I’d offered to lead the winter hike, but I got cold ___ the night before.”',['feet'],'Use “get cold feet” when someone becomes nervous just before doing something they had planned.'),
+  quiz('', 'Rewrite “Despite feeling exhausted, I stayed up to watch the fireworks” with although. Which version works?',['Although I felt exhausted, I stayed up to watch the fireworks.','Although feeling was exhausted, I stayed up to watch the fireworks.','Although my exhaustion, I stayed up to watch the fireworks.'],0,'“Although” introduces a full clause here: “I felt exhausted.”'),
+  fill('', 'Complete with the correct form of “blanket”: “By the time the market opened, fresh snow had already ___ the stalls.”',['blanketed'],'Past perfect uses “had” plus a past participle. “Blanketed” means covered thickly and evenly.'),
+  quiz('', 'You order a steaming mug of cider. What does “steaming” tell you?',['It’s hot enough to give off steam.','It’s bubbling because it’s fizzy.','It has already cooled down.'],0,'“Steaming” describes something giving off steam, often food or drink served hot.'),
+  quiz('', 'Which follow-up keeps the narrator’s uncertainty about the silver box?',['Someone might have left it while I was looking away.','Someone definitely left it while I was looking away.','No one could have left it while I was looking away.'],0,'“Might have” + past participle expresses an uncertain possibility about the past.'),
+  quiz('', 'Which sentence expresses regret about last night?',['I wish the snow would stop tomorrow.','I wish I had brought gloves to the fireworks.','I wish I knew where my scarf was.'],1,'Use “wish” with “had brought” for a past regret. “I wish I knew” expresses a wish about the present.'),
+  fill('', 'Fill in one word: “The stalls were so inviting that we stayed to soak ___ the atmosphere.”',['up'],'“Soak up” can be literal, like a sponge soaking up water, or figurative, like soaking up the atmosphere.'),
+  quiz('', 'A friend asks, “Fancy coming over for hot chocolate?” Which reply fits the same informal tone?',['I regret to inform you that I am unavailable.','Yes, please! Shall I bring anything?','Your invitation has been duly received.'],1,'A short friendly reply followed by a question sounds natural in a casual message.'),
+  fill('', 'Complete with one word. Use would to describe the unreal result: “If you’d checked the forecast, you ___ have packed warmer clothes.”',['would'],'In this sentence, “you’d checked” means “you had checked”. The result takes “would have packed”.'),
+  quiz('', '“I’m cutting down on takeaways this winter.” Which plan matches that resolution?',['I’ll order takeaways less often.','I’ll learn how to run a takeaway.','I’ll order takeaways more often.'],0,'“Cut down on” usually means reducing how much or how often you do something.'),
+  fill('', 'Complete using the past form of “bring”: “I’d rather you ___ a dessert than a gift.”',['brought'],'“I’d rather you brought…” expresses a preference about what the other person does.'),
+  quiz('', 'Which sentence shows that the speaker bought more wrapping paper and later realised there was enough at home?',['I didn’t need to buy any more wrapping paper, so I didn’t.','I needn’t have bought any more wrapping paper.','I mustn’t buy any more wrapping paper.'],1,'“Needn’t have bought” describes a completed action that turned out to be unnecessary.'),
+  quiz('', 'The decorations are “understated but thoughtful”. Which description fits?',['A modest display with small details chosen with care.','Bright inflatable figures covering every square metre.','An expensive display put together without much thought.'],0,'“Understated” describes the style. “Thoughtful” describes the care behind the choice.'),
+  fill('', 'Use one word: “The stockings were ___ with oranges and little notes.”',['stuffed','filled','packed'],'“Stuffed with” often suggests something was filled tightly or completely.'),
+  quiz('', 'Which transition introduces a concession before the reviewer’s main point?',['Admittedly, the lights were beautiful. Even so, I wouldn’t go again.','As a result, the lights were beautiful. I wouldn’t go again.','For instance, the lights were beautiful. I wouldn’t go again.'],0,'“Admittedly” concedes a point. “Even so” signals that the main conclusion still holds.'),
+  fill('', 'Finish the expression: “If it snows tomorrow, let’s play it by ___ and decide in the morning.”',['ear'],'To “play it by ear” is to wait and see how things develop before deciding.'),
+  quiz('', 'Which sentence uses inversion after “Not until” in natural English?',['Not until midnight did we hear the fireworks.','Not until midnight we did hear the fireworks.','Not until midnight we heard the fireworks.'],0,'After “Not until…” at the start, the auxiliary comes before the subject: “did we hear”.'),
+  fill('', 'Use one word from the verbs defrost, thaw or dissolve: “Stir until the sugar has ___ in the hot cider.”',['dissolved'],'“Dissolve” describes a substance mixing into a liquid so you can no longer see its separate particles.'),
+  quiz('', 'Which toast ends with an -ing form after “Here’s to”?',['Here’s to try something new.','Here’s to trying something new.','Here’s to we try something new.'],1,'In “Here’s to”, “to” is a preposition, so a verb after it takes the -ing form.'),
+  fill('', 'Add one preposition: “Putting up the fairy lights helped us get ___ the festive spirit.”',['into'],'Use “get into the festive spirit” for the change in mood. “Be in the festive spirit” describes the mood itself.'),
+  fill('', 'Complete the deduction with one word: “The scarf was still warm. Whoever left it can’t ___ been gone long.”',['have'],'“Can’t have” + past participle expresses a strong negative deduction about the past.'),
+  fill('', 'Complete the phrasal verb: “We ran ___ of hot chocolate halfway through the party and had to do without it.”',['out'],'“Run out of” takes the thing you no longer have, like milk, time or patience.'),
+  quiz('', '“We came across a better route while looking at the map.” What does the sentence suggest?',['We found it by chance.','We invented it ourselves.','We crossed it out because it was dangerous.'],0,'“Come across” means to find or meet unexpectedly. “Come up with” means to think of an idea.'),
+  fill('', 'Rewrite using inversion. “If we had left sooner, we would have missed the storm.” → “___ we left sooner, we would have missed the storm.”',['had'],'Drop “if” and move “had” before the subject to form the inverted condition.'),
+  quiz('', 'After months of failed attempts, a skater finally landed the jump and discovered what made the difference. What was this most clearly?',['A setback.','A breakthrough.','A distraction.'],1,'A breakthrough follows a period of difficulty and opens up a new possibility.'),
+  fill('', 'Complete with a verb meaning “passed unnoticed”: “We started making plans for the New Year, and the whole evening ___ by.”',['slipped','flew'],'Both “slipped by” and “flew by” can describe time passing before you notice. “Flew by” emphasises speed.')
+];
+const grid = document.querySelector('#grid');
+const dialog = document.querySelector('#task');
+const body = document.querySelector('#task-body');
+const storageKey = 'winter-word-club-2026-completed';
+const labels = {quiz:'Выбрать ответ',match:'Соединить пары',fill:'Вписать ответ'};
+const symbols = {quiz:'✦',match:'❄',fill:'✧'};
+const dateFormatter = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric',day:'numeric'});
+let completed = new Set();
+let lastDate = '';
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  completed = new Set(saved.filter(day => Number.isInteger(day) && day >= 1 && day <= tasks.length));
+} catch {}
+
+function calendarState(now = new Date()) {
+  const {day,month,year} = Object.fromEntries(dateFormatter.formatToParts(now).map(({type,value}) => [type,Number(value)]));
+  const position = year * 100 + month;
+  return {until:position < 202612 ? 0 : position > 202612 ? tasks.length : Math.min(day,tasks.length), today:position === 202612 && day <= tasks.length ? day : 0};
+}
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function renderCalendar() {
+  const {until,today} = calendarState();
+  const focusedDay = grid.contains(document.activeElement) ? document.activeElement.dataset.day : '';
+  lastDate = until + '/' + today;
+  grid.replaceChildren();
+  tasks.forEach((task,index) => {
+    const day = index + 1;
+    const available = day <= until;
+    const done = available && completed.has(day);
+    const isToday = day === today;
+    const button = element('button',null,'day ' + (isToday ? 'today' : available ? 'open' : 'future'));
+    button.type = 'button';
+    button.dataset.day = day;
+    const top = element('span',null,'day-top');
+    const icon = element('span',done ? '✓' : available ? symbols[task.kind] : '·','day-icon');
+    icon.setAttribute('aria-hidden','true');
+    const status = done ? 'Выполнено' : available ? labels[task.kind] : 'С ' + day + ' декабря';
+    button.setAttribute('aria-label',day + ' декабря, ' + (isToday ? 'сегодня, ' : '') + status);
+    if (isToday) button.setAttribute('aria-current','date');
+    top.append(element('span',day,'day-number'),icon);
+    button.append(top,element('span',status,'day-label'));
+    button.addEventListener('click',() => openTask(day));
+    grid.append(button);
+  });
+  document.querySelector('#score').textContent = completed.size + ' из ' + tasks.length;
+  document.querySelector('#progress').value = completed.size;
+  if (focusedDay) grid.querySelector('[data-day="' + focusedDay + '"]')?.focus({preventScroll:true});
+}
+function markComplete(day) {
+  completed.add(day);
+  try {
+    localStorage.setItem(storageKey,JSON.stringify([...completed]));
+  } catch {
+    document.querySelector('#mode-note').textContent = 'Прогресс сохранится до закрытия страницы.';
+  }
+  renderCalendar();
+}
+function openTask(day) {
+  const task = tasks[day-1];
+  document.querySelector('#task-day').textContent = day + ' декабря';
+  document.querySelector('#task-title').textContent = task.title;
+  body.replaceChildren();
+  if (day > calendarState().until) {
+    document.querySelector('#task-title').textContent = 'Дверца ещё закрыта';
+    document.querySelector('#task-title').lang = 'ru';
+    body.append(element('p','Это задание откроется ' + day + ' декабря в 00:00 по Москве.'));
+  } else {
+    document.querySelector('#task-title').lang = 'en';
+    showPart(day,0);
+  }
+  dialog.dataset.day = day;
+  dialog.showModal();
+}
+function showPart(day,part) {
+  const title = document.querySelector('#task-day');
+  title.textContent = day + ' декабря · Часть ' + (part + 1) + ' из 2';
+  const task = part === 0 ? tasks[day-1] : followups[day-1];
+  body.replaceChildren(makeForm(task,day,part));
+  if (part > 0) body.querySelector('legend').focus();
+}
+function makeForm(task,day,part) {
+  const form = element('form');
+  const fieldset = element('fieldset');
+  const prompt = element('legend',task.prompt || 'Match each expression with its meaning or the words that go with it.');
+  prompt.lang = 'en';
+  prompt.tabIndex = -1;
+  fieldset.append(prompt);
+  let check;
+  if (task.kind === 'quiz') {
+    task.options.forEach((option,index) => {
+      const row = element('label',null,'choice');
+      row.lang = 'en';
+      const radio = element('input');
+      Object.assign(radio,{type:'radio',name:'answer',value:index,required:true});
+      row.append(radio,element('span',option));
+      fieldset.append(row);
+    });
+    check = () => Number(new FormData(form).get('answer')) === task.answer;
+  } else if (task.kind === 'match') {
+    const meanings = task.pairs.map(pair => pair[1]).sort((a,b) => a.localeCompare(b,'en'));
+    if (meanings.every((meaning,index) => meaning === task.pairs[index][1])) meanings.push(meanings.shift());
+    const inputs = task.pairs.map(([word]) => {
+      const row = element('label',null,'pair');
+      const select = element('select');
+      const placeholder = new Option('Выбрать пару','');
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      select.add(placeholder);
+      select.required = true;
+      for (const meaning of meanings) {
+        const option = new Option(meaning,meaning);
+        option.lang = 'en';
+        select.add(option);
+      }
+      const expression = element('span',word);
+      expression.lang = 'en';
+      row.append(expression,select);
+      fieldset.append(row);
+      return select;
+    });
+    check = () => inputs.every((input,index) => input.value === task.pairs[index][1]);
+  } else {
+    const input = element('input');
+    Object.assign(input,{type:'text',required:true,autocomplete:'off',spellcheck:false,placeholder:'Ответ на английском',maxLength:80});
+    input.setAttribute('aria-label','Ответ на английском');
+    fieldset.append(input);
+    check = () => task.answers.includes(input.value.trim().toLowerCase().replace(/[.!?]$/,''));
+  }
+  const submit = element('button','Проверить','primary');
+  submit.type = 'submit';
+  const feedback = element('div');
+  feedback.id = 'feedback';
+  feedback.setAttribute('role','status');
+  form.append(fieldset,submit,feedback);
+  form.addEventListener('input',() => {
+    feedback.replaceChildren();
+    feedback.classList.remove('good');
+  });
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    const correct = check();
+    feedback.classList.toggle('good',correct);
+    if (!correct) {
+      feedback.replaceChildren(element('p','Пока не совпало. Попробуй ещё раз!'));
+      return;
+    }
+    const tip = element('p',task.tip);
+    tip.lang = 'en';
+    feedback.replaceChildren(element('p',part === 0 ? 'Верно! Первая часть выполнена.' : 'Верно! День пройден.'),tip);
+    fieldset.disabled = true;
+    submit.remove();
+    if (part === 0) {
+      const next = element('button','Ко второй части','primary');
+      next.type = 'button';
+      next.addEventListener('click',() => showPart(day,1));
+      form.append(next);
+      next.focus();
+    } else {
+      markComplete(day);
+      feedback.tabIndex = -1;
+      feedback.focus();
+    }
+  });
+  return form;
+}
+document.querySelector('.close').addEventListener('click',() => dialog.close());
+dialog.addEventListener('click',event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('close',() => grid.querySelector('[data-day="' + dialog.dataset.day + '"]')?.focus({preventScroll:true}));
+renderCalendar();
+function refreshDate() {
+  const {until,today} = calendarState();
+  if (lastDate !== until + '/' + today) renderCalendar();
+}
+setInterval(refreshDate,15000);
+document.addEventListener('visibilitychange',refreshDate);
+
+const canvas = document.querySelector('#scene');
+const ctx = canvas.getContext('2d');
+function paintScene() {
+  const {width:w,height:h} = canvas.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio || 1,2);
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  ctx.scale(ratio,ratio);
+  const x = w > 720 ? w * .73 : w * .83;
+  const scale = Math.min(1.28, Math.max(.69,w / 900));
+  const y = h * .72;
+  let seed = 103;
+  const random = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 4294967296);
+  function circle(cx,cy,r,color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
+  }
+  function poly(points,color) {
+    ctx.fillStyle = color;ctx.beginPath();
+    points.forEach(([px,py],i) => i ? ctx.lineTo(px,py) : ctx.moveTo(px,py));
+    ctx.closePath();ctx.fill();
+  }
+  function pine(px,ground,size,color,snow) {
+    ctx.fillStyle = '#303d35';
+    ctx.fillRect(px-size*.035,ground-size*.19,size*.07,size*.19);
+    for (let tier=0;tier<3;tier++) {
+      const top = ground-size+size*.22*tier;
+      const bottom = top+size*.44;
+      const spread = size*(.18+tier*.065);
+      poly([[px,top],[px-spread,bottom],[px+spread,bottom]],color);
+      if (snow) poly([[px,top],[px-spread*.79,bottom-size*.09],[px,bottom-size*.15],[px+spread*.79,bottom-size*.09]],snow);
+    }
+  }
+  function cottage(px,ground,size,color) {
+    const left=px-size*.5, top=ground-size*.58;
+    ctx.fillStyle=color;ctx.fillRect(left,top,size,size*.58);
+    ctx.fillStyle='#684440';ctx.fillRect(px+size*.24,top-size*.31,size*.12,size*.33);
+    poly([[px,top-size*.47],[left-size*.12,top+size*.07],[left+size*1.12,top+size*.07]],'#294944');
+    poly([[px,top-size*.50],[left-size*.13,top+size*.033],[left-size*.04,top+size*.07],[px,top-size*.36],[left+size*1.04,top+size*.07],[left+size*1.13,top+size*.033]],'#dfded0');
+    ctx.fillStyle='#553e37';ctx.fillRect(px+size*.11,ground-size*.30,size*.16,size*.30);
+    ctx.fillStyle='#f9c977';ctx.fillRect(left+size*.16,top+size*.19,size*.22,size*.22);
+    ctx.fillStyle='#885c3f';ctx.fillRect(left+size*.26,top+size*.19,size*.025,size*.22);ctx.fillRect(left+size*.16,top+size*.282,size*.22,size*.025);
+  }
+  const sky = ctx.createLinearGradient(0,0,w,h*.4);
+  sky.addColorStop(0,'#112e2a');sky.addColorStop(.4,'#173a32');sky.addColorStop(1,'#42635b');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  const glow = ctx.createRadialGradient(x+72*scale,h*.26,7,x+72*scale,h*.26,145*scale);
+  glow.addColorStop(0,'#edce8655');glow.addColorStop(1,'#e1c89000');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  circle(x+72*scale,h*.26,24*scale,'#f8db9a');
+  for(let i=0;i<180;i++){
+    const a=random(), b=random(), size=random()*1.25+.32;
+    circle(a*w,b*h,size,a>.4?'#f2ead496':'#f2ead435');
+  }
+  ctx.beginPath();ctx.moveTo(w*.37,h);ctx.quadraticCurveTo(w*.66,h*.56,w*.84,h*.68);ctx.quadraticCurveTo(w*.93,h*.67,w,h*.53);ctx.lineTo(w,h);ctx.fillStyle='#708c7a';ctx.fill();
+  ctx.beginPath();ctx.moveTo(w*.46,h);ctx.quadraticCurveTo(w*.73,h*.61,w*.97,h*.83);ctx.lineTo(w,h*.82);ctx.lineTo(w,h);ctx.fillStyle='#adbaaa';ctx.fill();
+  for(let i=0;i<21;i++){
+    const a=random(), b=random();
+    pine(w * (.48+a*.58),h*(.69+b*.10),scale*(17+random()*54),'#47685a',null);
+  }
+  ctx.beginPath();ctx.moveTo(w*.52,h);ctx.quadraticCurveTo(w*.76,h*.82,w*.91,h*.85);ctx.quadraticCurveTo(w*.97,h*.83,w,h*.77);ctx.lineTo(w,h);ctx.fillStyle='#cdd3c1';ctx.fill();
+  pine(x-158*scale,y+29*scale,110*scale,'#254e43','#829e8c');
+  pine(x-207*scale,y+44*scale,74*scale,'#355d50','#9aad98');
+  cottage(x+50*scale,y+33*scale,63*scale,'#948263');
+  cottage(x-33*scale,y+55*scale,104*scale,'#a75444');
+  pine(x+150*scale,y+53*scale,142*scale,'#254e43','#a4b8a3');
+  pine(x+103*scale,y+78*scale,85*scale,'#315a4b','#b0c1a8');
+  const shade=ctx.createLinearGradient(w*.30,0,w*(w>650?.63:.94),0);
+  shade.addColorStop(0,'#112e2aec');shade.addColorStop(1,'#112e2a00');
+  ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+}
+new ResizeObserver(paintScene).observe(canvas);
+</script>
+</body>
+</html>
