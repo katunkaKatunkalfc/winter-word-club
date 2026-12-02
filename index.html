@@ -85,50 +85,78 @@ select,input[type=text]{min-width:0;width:100%;padding:8px;border:1px solid #9fa
 @media(max-width:540px){.snowflake:nth-child(2n){display:none}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}.snowflake{animation:none}}
 
-.ornament { display: none; }
-@media (min-width: 1200px) {
-  main { position: relative; }
-  .ornament {
-    --offset: clamp(29px, calc((100vw - 1120px) / 4), 71px);
-    --ribbon: #c3ad81;
-    position: absolute;
-    display: block;
-    top: 17px;
-    width: 24px;
-    height: 75px;
-    pointer-events: none;
-    background: linear-gradient(transparent, var(--ribbon) 60%) center top / 1px 52px no-repeat;
+.calendar-frame {
+  --ornament-size: 24px;
+  --ornament-offset: 20px;
+  position: relative;
+  margin-inline: 16px;
+}
+.ornament-side {
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--ornament-size) + 10px);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #d6bc8b2e, transparent 72%);
+}
+.ornament-side::before {
+  content: "";
+  position: absolute;
+  inset: 3% auto 3% 50%;
+  border-left: 1px dotted #b59964a6;
+}
+.ornament-side.left {
+  left: calc(-1 * var(--ornament-offset));
+  transform: translateX(-50%);
+}
+.ornament-side.right {
+  right: calc(-1 * var(--ornament-offset));
+  transform: translateX(50%);
+}
+.ornament {
+  position: absolute;
+  top: var(--position);
+  left: 50%;
+  width: var(--ornament-size);
+  aspect-ratio: 1;
+  transform: translateX(-50%) rotate(var(--angle));
+  border: 1px solid #6c4a3440;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 26%, #fffae5cb, transparent 40%),
+    linear-gradient(144deg, var(--light) 38%, #eed4a7 39% 45%, var(--base) 46% 56%, #edd9ae 57% 60%, var(--base) 61%);
+  box-shadow: 0 2px 6px #58452a33;
+}
+.ornament::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 31%;
+  width: 38%;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: #bb995d;
+}
+.ornament.red { --light: #cf7565; --base: #984841; --angle: -9deg; }
+.ornament.green { --light: #86ae9d; --base: #3e6e5f; --angle: 10deg; }
+.ornament.gold { --light: #dbb878; --base: #aa7a36; --angle: -5deg; }
+.ornament-side.left .ornament:nth-child(1) { --position: 8%; }
+.ornament-side.left .ornament:nth-child(2) { --position: 42%; }
+.ornament-side.left .ornament:nth-child(3) { --position: 78%; }
+.ornament-side.right .ornament:nth-child(1) { --position: 16%; }
+.ornament-side.right .ornament:nth-child(2) { --position: 53%; }
+.ornament-side.right .ornament:nth-child(3) { --position: 86%; }
+@media (min-width: 1240px) {
+  .calendar-frame {
+    --ornament-size: 34px;
+    --ornament-offset: clamp(35px, calc((100vw - 1120px) / 4), 74px);
+    margin-inline: 0;
   }
-  .ornament.left {
-    left: calc(-1 * var(--offset));
-    --light: #b77468;
-    --base: #905650;
-  }
-  .ornament.right {
-    right: calc(-1 * var(--offset));
-    top: 65px;
-    --light: #809587;
-    --base: #526e62;
-  }
-  .ornament::before, .ornament::after {
-    content: "";
-    position: absolute;
-  }
-  .ornament::before {
-    width: 8px;
-    height: 5px;
-    top: 49px;
-    left: 8px;
-    background: var(--ribbon);
-    border-radius: 2px 2px 0 0;
-  }
-  .ornament::after {
-    inset: 53px 1px 0;
-    border-radius: 50%;
-    background:
-      radial-gradient(ellipse at 29% 24%, #fff8e68c, transparent 41%),
-      linear-gradient(145deg, var(--light) 38%, #dfc79c 40% 44%, var(--base) 46% 55%, #cdb58c 57% 60%, var(--base) 62%);
-    box-shadow: 0 2px 5px #58452a2b;
+}
+@media (max-width: 540px) {
+  .calendar-frame {
+    --ornament-size: 16px;
+    --ornament-offset: 12px;
+    margin-inline: 8px;
   }
 }
 </style>
@@ -138,11 +166,21 @@ select,input[type=text]{min-width:0;width:100%;padding:8px;border:1px solid #9fa
 <header><div class="wrap bar"><div class="logo"><span aria-hidden="true">❄</span> Winter Word Club</div><div class="level">English · B2</div></div></header>
 <section class="hero"><canvas id="scene" aria-hidden="true"></canvas><div class="wrap"><div class="hero-copy"><p class="kicker">1–30 декабря 2026</p><h1 lang="en">Winter<br><em>Word Club</em></h1><p>Зимний адвент по английскому. Каждый день новая дверца с заданием в двух частях.</p></div></div></section>
 <main class="wrap">
-<span class="ornament left" aria-hidden="true"></span>
-<span class="ornament right" aria-hidden="true"></span>
 <div class="calendar-top"><div><h2>Адвент-календарь</h2><p id="calendar-note">Дверцы открываются по московскому времени.</p></div>
 <div class="progress-box"><div class="progress-label"><span>Выполнено</span><strong id="score">0 из 30</strong></div><progress id="progress" value="0" max="30" aria-label="Выполнено заданий"></progress></div></div>
-<div id="grid" class="grid" aria-label="Задания по дням"></div>
+<div class="calendar-frame">
+  <div class="ornament-side left" aria-hidden="true">
+    <span class="ornament red"></span>
+    <span class="ornament gold"></span>
+    <span class="ornament green"></span>
+  </div>
+  <div id="grid" class="grid" aria-label="Задания по дням"></div>
+  <div class="ornament-side right" aria-hidden="true">
+    <span class="ornament green"></span>
+    <span class="ornament red"></span>
+    <span class="ornament gold"></span>
+  </div>
+</div>
 <footer class="footer"><p id="mode-note">Прогресс сохраняется в этом браузере.</p></footer>
 </main>
 <dialog id="task" aria-labelledby="task-title">
